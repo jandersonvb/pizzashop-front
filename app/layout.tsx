@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Inter, Poppins } from "next/font/google";
+import { Providers } from "./providers";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,19 +15,28 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Pizza shop",
+  metadataBase: new URL("http://localhost:3000"),
+  title: {
+    default: "Pizza Shop",
+    template: "%s | Pizza Shop",
+  },
   description: "Aplicação para gerenciamento de pedidos de pizzaria",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body className={`${inter.variable} ${poppins.variable} antialiased`}>
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
