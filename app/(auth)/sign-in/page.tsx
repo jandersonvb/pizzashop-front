@@ -58,12 +58,12 @@ export default function SignInPage() {
   }
 
   return (
-    <div className="flex h-screen items-center justify-center bg-red-50">
+    <div className="p-8">
       <Button asChild className="absolute top-8 right-8" variant="ghost">
         <Link href="/sign-up">Novo estabelecimento</Link>
       </Button>
 
-      <div className="flex w-[350px] flex-col gap-6">
+      <div className="flex w-[350px] flex-col justify-center gap-6">
         <div className="flex items-center justify-center">
           <Pizza className="h-10 w-10" />
         </div>
@@ -89,6 +89,7 @@ export default function SignInPage() {
           </div>
 
           <Button
+            type="submit"
             variant="default"
             className="w-full rounded-md"
             disabled={isSubmitting}
