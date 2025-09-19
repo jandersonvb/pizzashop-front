@@ -1,60 +1,34 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import { Pizza } from "lucide-react";
+import { Loader, Pizza } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { signInSchema, type SignInForm } from "@/lib/validations/auth";
+import z from "zod";
 
-async function signIn(payload: { email: string }) {
-  const res = await fetch("/api/sign-in", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) throw new Error("Invalid credentials");
-  return res.json();
-}
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const signInForm = z.object({
+  email: z.string().email("E-mail inválido"),
+});
+
+type SignInForm = z.infer<typeof signInForm>;
 
 export default function SignInPage() {
-  const searchParams = useSearchParams();
-
   const {
     register,
     handleSubmit,
     formState: { isSubmitting },
-  } = useForm<SignInForm>({
-    resolver: zodResolver(signInSchema),
-    defaultValues: {
-      email: searchParams.get("email") ?? "",
-    },
-  });
-
-  const { mutateAsync: authenticate } = useMutation({ mutationFn: signIn });
+  } = useForm<SignInForm>();
 
   async function handleSignIn(data: SignInForm) {
-    try {
-      await authenticate({ email: data.email });
+    console.log(data);
+    // Simula uma requisição assíncrona
 
-      toast.success("Enviamos um link de autenticação para o seu e-mail.", {
-        action: {
-          label: "Reenviar",
-          onClick: () => handleSignIn(data),
-        },
-      });
-
-      // opcional: redirecionar após envio
-      // router.push("/(dashboard)");
-    } catch {
-      toast.error("Credenciais inválidas.");
-    }
+    await new Promise((resolve) => setTimeout(resolve, 2000));
   }
 
   return (
@@ -84,6 +58,7 @@ export default function SignInPage() {
               id="email"
               type="email"
               className="rounded-md"
+              placeholder="Digite seu e-mail"
               {...register("email")}
             />
           </div>
@@ -94,7 +69,11 @@ export default function SignInPage() {
             className="w-full rounded-md"
             disabled={isSubmitting}
           >
-            Acessar painel
+            {isSubmitting ? (
+              <Loader className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              "Acessar painel"
+            )}
           </Button>
         </form>
       </div>
